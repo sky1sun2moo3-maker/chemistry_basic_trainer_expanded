@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>化学基礎トレーニング 増量版</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: "Yu Gothic", "Meiryo", sans-serif;
+      background: #f4f6f8;
+      color: #222;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      width: 100%;
+      max-width: 920px;
+      min-height: calc(100vh - 24px);
+      margin: 0 auto;
+      padding: 18px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+    }
+    h1 {
+      margin: 8px 0 6px;
+      text-align: center;
+      font-size: 24px;
+      line-height: 1.35;
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      text-align: center;
+      color: #555;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    label {
+      display: block;
+      margin-top: 14px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 14px;
+      border: 1px solid #bbb;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 17px;
+    }
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 15px 16px;
+      border: none;
+      border-radius: 12px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:active { transform: scale(0.99); }
+    .secondary { background: #555; }
+    .light { background: #e5e7eb; color: #222; }
+    .note {
+      margin-top: 18px;
+      padding: 12px;
+      border-left: 6px solid #f97316;
+      border-radius: 8px;
+      background: #fff7ed;
+      color: #444;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .hidden { display: none; }
+    .test-header {
+      margin-top: 12px;
+      padding: 14px;
+      border: 2px solid #222;
+      border-radius: 10px;
+      background: #fafafa;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .test-title {
+      margin-bottom: 4px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .progress {
+      margin-top: 16px;
+      text-align: center;
+      color: #444;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .question-card {
+      margin-top: 14px;
+      padding: 22px 16px;
+      min-height: 320px;
+      border: 2px solid #2563eb;
+      border-radius: 18px;
+      background: #eef4ff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .question-number {
+      text-align: center;
+      color: #333;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .category {
+      text-align: center;
+      margin-bottom: 12px;
+      color: #1d4ed8;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .question-text {
+      font-size: clamp(21px, 6vw, 37px);
+      font-weight: bold;
+      line-height: 1.55;
+      text-align: center;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .answer-space {
+      width: 86%;
+      height: 44px;
+      margin: 24px auto 0;
+      border-bottom: 3px solid #333;
+    }
+    .answer-box {
+      margin-top: 16px;
+      padding: 16px;
+      border: 2px solid #047857;
+      border-radius: 14px;
+      background: #ecfdf5;
+      text-align: center;
+    }
+    .answer-label {
+      margin-bottom: 8px;
+      color: #444;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    .answer-main {
+      font-size: clamp(21px, 7vw, 41px);
+      font-weight: bold;
+      line-height: 1.5;
+    }
+    .answer-explain {
+      margin-top: 10px;
+      color: #333;
+      font-size: 16px;
+      line-height: 1.7;
+      text-align: left;
+    }
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .button-row button { margin-top: 0; }
+    .small-buttons { margin-top: 14px; }
+    .all-answer-box {
+      margin-top: 16px;
+      padding: 14px;
+      border: 2px solid #2563eb;
+      border-radius: 12px;
+      background: #eef4ff;
+    }
+    .all-answer-box h2 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+    .answer-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .answer-item {
+      padding: 10px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+    .chem {
+      font-family: "Times New Roman", "Yu Gothic", serif;
+      letter-spacing: 0.02em;
+    }
+    .counter {
+      margin-top: 8px;
+      color: #555;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    @media (min-width: 720px) {
+      .container { padding: 28px; }
+      button {
+        width: auto;
+        min-width: 160px;
+        margin-right: 8px;
+      }
+      .start-button { width: 100%; }
+      .button-row button { width: 100%; }
+      .answer-list { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>化学基礎トレーニング 増量版</h1>
+    <p class="subtitle">化学基礎だけに限定した、公式・定義・反応式・判定の確認教材です。</p>
+
+    <div id="settingBox" class="setting-box">
+      <label for="modeSelect">出題モード</label>
+      <select id="modeSelect" onchange="updateAvailableCount()">
+        <option value="formula" selected>公式・計算式</option>
+        <option value="definition">定義・用語</option>
+        <option value="reaction">反応式</option>
+        <option value="judgment">判定・分類</option>
+      </select>
+
+      <label for="fieldSelect">分野</label>
+      <select id="fieldSelect" onchange="updateAvailableCount()">
+        <option value="all" selected>全分野</option>
+<option value="structure">物質の構成</option>
+<option value="change">物質の変化</option>
+      </select>
+
+      <label for="countSelect">問題数</label>
+      <select id="countSelect">
+        <option value="5">5問</option>
+        <option value="10" selected>10問</option>
+        <option value="15">15問</option>
+        <option value="20">20問</option>
+        <option value="30">30問</option>
+        <option value="50">50問</option>
+        <option value="75">75問</option>
+        <option value="100">100問</option>
+        <option value="150">150問</option>
+        <option value="200">200問</option>
+        <option value="all">全問</option>
+      </select>
+
+      <div id="availableCount" class="counter"></div>
+
+      <button class="start-button" onclick="makeTest()">問題を作る</button>
+
+      <div class="note">
+        使い方：①モード・分野を選ぶ → ②問題を作る → ③紙に答えを書く → ④「この問題の答え」で確認します。<br>
+        GitHub Pagesで公開する場合は、このファイル名を <strong>index.html</strong> に変更してアップロードしてください。
+      </div>
+    </div>
+
+    <div id="testArea" class="hidden">
+      <div class="test-header">
+        <div class="test-title">
+          <span id="testTitleText">確認トレーニング</span>
+          <span id="modeBadge" class="badge"></span>
+        </div>
+        <div id="instructionText"></div>
+      </div>
+
+      <div class="progress" id="progressText"></div>
+
+      <div class="question-card">
+        <div class="question-number" id="questionNumber"></div>
+        <div class="category" id="categoryText"></div>
+        <div class="question-text" id="questionText"></div>
+        <div class="answer-space"></div>
+      </div>
+
+      <div id="answerBox" class="answer-box hidden">
+        <div class="answer-label">この問題の答え</div>
+        <div class="answer-main chem" id="answerMain"></div>
+        <div class="answer-explain" id="answerExplain"></div>
+      </div>
+
+      <button onclick="toggleCurrentAnswer()">この問題の答えを表示／非表示</button>
+
+      <div class="button-row">
+        <button class="light" onclick="prevQuestion()">前の問題</button>
+        <button onclick="nextQuestion()">次の問題</button>
+      </div>
+
+      <div class="small-buttons">
+        <button class="secondary" onclick="makeTest()">別の問題を作る</button>
+        <button class="secondary" onclick="toggleAllAnswers()">全解答を表示／非表示</button>
+        <button class="light" onclick="backToSetting()">設定に戻る</button>
+      </div>
+
+      <div id="allAnswerBox" class="all-answer-box hidden">
+        <h2>全解答</h2>
+        <div id="answerList" class="answer-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+  {
+    "mode": "formula",
+    "field": "structure",
+    "category": "物質量",
+    "question": "粒子数 N、物質量 n、アボガドロ定数 NA の関係式を書け。",
+    "answer": "N = nNA",
+    "explanation": "1 mol は約 6.0×10^23 個。"
+  },
+  {
+    "mode": "formula",
+    "field": "structure",
+    "category": "物質量",
+    "question": "物質量 n を、粒子数 N とアボガドロ定数 NA で表せ。",
+    "answer": "n = N / NA",
+    "explanation": "粒子数をアボガドロ定数で割る。"
+  },
+  {
+    "mode": "formula",
+    "field": "structure",
+    "category": "物質量",
+    "question": "質量 m を、物質量 n とモル質量 M で表せ。",
+    "answer": "m = nM",
+    "explanation": "mol 計算の基本。"
+  },
+  {
+    "mode": "formula",
+    "field": "structure",
+    "category": "物質量",
+    "question": "物質量 n を、質量 m とモル質量 M で表せ。",
+    "answer": "n = m / M",
+    "explanation": "質量をモル質量で割る。"
+  },
+  {
+    "mode": "formula",
+    "field": "structure",
+    "category": "気体",
+    "question": "標準状態で気体の体積 V〔L〕を物質量 n で表せ。",
+    "answer": "V = 22.4n",
+    "explanation": "標準状態では気体 1 mol = 22.4 L。"
+  },
+  {
+    "mode": "formula",
+    "field": "structure",
+    "category": "気体",
+    "question": "標準状態で気体の物質量 n を体積 V〔L〕で表せ。",
+    "answer": "n = V / 22.4",
+    "explanation": "標準状態の気体で使う。"
+  },
+  {
+    "mode": "formula",
+    "field": "structure",
+    "category": "濃度",
+    "question": "質量パーセント濃度の式を書け。",
+    "answer": "質量％ = 溶質の質量 / 溶液の質量 × 100",
+    "explanation": "溶液の質量は溶質＋溶媒。"
+  },
+  {
+    "mode": "formula",
+    "field": "structure",
+    "category": "濃度",
+    "question": "溶液の質量を、溶質の質量と溶媒の質量で表せ。",
+    "answer": "溶液の質量 = 溶質の質量 + 溶媒の質量",
+    "explanation": "質量パーセント濃度で使う。"
+  },
+  {
+    "mode": "formula",
+    "field": "structure",
+    "category": "濃度",
+    "question": "モル濃度 c を物質量 n と溶液の体積 V〔L〕で表せ。",
+    "answer": "c = n / V",
+    "explanation": "体積は L 単位に直す。"
+  },
+  {
+    "mode": "formula",
+    "field": "structure",
+    "category": "濃度",
+    "question": "物質量 n をモル濃度 c と体積 V〔L〕で表せ。",
+    "answer": "n = cV",
+    "explanation": "滴定計算の基本。"
+  },
+  {
+    "mode": "formula",
+    "field": "structure",
+    "category": "濃度",
+    "question": "溶液の体積 V〔L〕を物質量 n とモル濃度 c で表せ。",
+    "answer": "V = n / c",
+    "explanation": "体積は L で求まる。"
+  },
+  {
+    "mode": "formula",
+    "field": "change",
+    "category": "化学反応式",
+    "question": "反応式の係数比と物質量比の関係を書け。",
+    "answer": "係数比 = 物質量比",
+    "explanation": "質量比ではなく mol 比で考える。"
+  },
+  {
+    "mode": "formula",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "酸の価数 a、濃度 c、体積 V と塩基の価数 b、濃度 c'、体積 V' の中和条件を書け。",
+    "answer": "acV = bc'V'",
+    "explanation": "H+ と OH- の物質量を等しくする。"
+  },
+  {
+    "mode": "formula",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "酸から出る H+ の物質量を、価数 a と酸の物質量 n で表せ。",
+    "answer": "a n",
+    "explanation": "価数をかける。"
+  },
+  {
+    "mode": "formula",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "塩基から出る OH- の物質量を、価数 b と塩基の物質量 n で表せ。",
+    "answer": "b n",
+    "explanation": "価数をかける。"
+  },
+  {
+    "mode": "formula",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "pH を水素イオン濃度 [H+] で表す式を書け。",
+    "answer": "pH = -log[H+]",
+    "explanation": "[H+] = 10^-3 なら pH = 3。"
+  },
+  {
+    "mode": "formula",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "25℃で pH と pOH の関係式を書け。",
+    "answer": "pH + pOH = 14",
+    "explanation": "水のイオン積から導かれる。"
+  },
+  {
+    "mode": "formula",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "25℃で水のイオン積 Kw を表す式を書け。",
+    "answer": "Kw = [H+][OH-] = 1.0×10^-14",
+    "explanation": "25℃での基本関係。"
+  },
+  {
+    "mode": "formula",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "酸化数がどう変化すると酸化か。",
+    "answer": "酸化数が増加する",
+    "explanation": "電子を失うことに対応する。"
+  },
+  {
+    "mode": "formula",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "酸化数がどう変化すると還元か。",
+    "answer": "酸化数が減少する",
+    "explanation": "電子を受け取ることに対応する。"
+  },
+  {
+    "mode": "formula",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "単体中の原子の酸化数はいくつか。",
+    "answer": "0",
+    "explanation": "例：H2、O2、Na、Cl2。"
+  },
+  {
+    "mode": "formula",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "単原子イオンの酸化数は何に等しいか。",
+    "answer": "イオンの価数",
+    "explanation": "例：Na+ は +1、Cl- は -1。"
+  },
+  {
+    "mode": "formula",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "化合物全体の酸化数の和はいくつか。",
+    "answer": "0",
+    "explanation": "電荷をもたない化合物の場合。"
+  },
+  {
+    "mode": "formula",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "多原子イオン全体の酸化数の和は何に等しいか。",
+    "answer": "イオンの電荷",
+    "explanation": "例：SO4^2- なら全体で -2。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "物質の分類",
+    "question": "純物質とは何か。",
+    "answer": "1種類の物質だけからできている物質。",
+    "explanation": "水、塩化ナトリウム、酸素など。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "物質の分類",
+    "question": "混合物とは何か。",
+    "answer": "複数の純物質が混ざったもの。",
+    "explanation": "空気、海水、食塩水など。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "物質の分類",
+    "question": "単体とは何か。",
+    "answer": "1種類の元素だけからできた純物質。",
+    "explanation": "O2、Fe、Cu など。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "物質の分類",
+    "question": "化合物とは何か。",
+    "answer": "2種類以上の元素からできた純物質。",
+    "explanation": "H2O、CO2、NaCl など。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "物質の分類",
+    "question": "同素体とは何か。",
+    "answer": "同じ元素からできた単体で、性質が異なるもの。",
+    "explanation": "O2 と O3、黒鉛とダイヤモンドなど。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "分離法",
+    "question": "ろ過とは何か。",
+    "answer": "液体とそれに溶けない固体を分ける操作。",
+    "explanation": "ろ紙を使って分離する。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "分離法",
+    "question": "蒸留とは何か。",
+    "answer": "液体を沸騰させ、出た蒸気を冷やして液体として集める操作。",
+    "explanation": "沸点の違いを利用する。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "分離法",
+    "question": "分留とは何か。",
+    "answer": "沸点の近い複数の液体を分ける蒸留。",
+    "explanation": "石油の分離など。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "分離法",
+    "question": "再結晶とは何か。",
+    "answer": "温度による溶解度の差を利用して結晶を取り出す操作。",
+    "explanation": "不純物を除くのに使う。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "分離法",
+    "question": "抽出とは何か。",
+    "answer": "溶媒への溶けやすさの違いを利用して物質を取り出す操作。",
+    "explanation": "茶葉から成分を取り出す例など。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "分離法",
+    "question": "クロマトグラフィーとは何か。",
+    "answer": "物質の吸着しやすさや移動しやすさの違いを利用して分離する方法。",
+    "explanation": "色素の分離など。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "原子",
+    "question": "元素とは何か。",
+    "answer": "原子の種類を表す概念。",
+    "explanation": "元素記号で表す。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "原子",
+    "question": "原子番号とは何か。",
+    "answer": "原子核中の陽子の数。",
+    "explanation": "中性原子では電子数にも等しい。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "原子",
+    "question": "質量数とは何か。",
+    "answer": "陽子数と中性子数の和。",
+    "explanation": "質量数 = 陽子数 + 中性子数。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "原子",
+    "question": "同位体とは何か。",
+    "answer": "陽子数は同じで中性子数が異なる原子。",
+    "explanation": "化学的性質は似ているが質量が異なる。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "原子",
+    "question": "陽子とは何か。",
+    "answer": "原子核にある正の電荷をもつ粒子。",
+    "explanation": "原子番号を決める。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "原子",
+    "question": "中性子とは何か。",
+    "answer": "原子核にある電荷をもたない粒子。",
+    "explanation": "同位体の違いに関わる。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "原子",
+    "question": "電子とは何か。",
+    "answer": "原子核の周りに存在する負の電荷をもつ粒子。",
+    "explanation": "化学結合に関わる。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "電子配置",
+    "question": "電子殻とは何か。",
+    "answer": "原子核の周りで電子が存在する層。",
+    "explanation": "K殻、L殻、M殻など。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "電子配置",
+    "question": "価電子とは何か。",
+    "answer": "原子の最外殻にある電子。",
+    "explanation": "化学結合や反応性に関わる。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "電子配置",
+    "question": "希ガス元素の価電子数は通常いくつと考えるか。",
+    "answer": "0",
+    "explanation": "最外殻が安定しているため。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "周期表",
+    "question": "周期表の周期とは何か。",
+    "answer": "周期表の横の並び。",
+    "explanation": "同じ周期では電子殻の数が同じ。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "周期表",
+    "question": "周期表の族とは何か。",
+    "answer": "周期表の縦の並び。",
+    "explanation": "同族元素は価電子数が同じで性質が似る。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "周期表",
+    "question": "アルカリ金属とは何か。",
+    "answer": "1族元素のうち水素を除いた元素。",
+    "explanation": "Li、Na、K など。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "周期表",
+    "question": "ハロゲンとは何か。",
+    "answer": "17族元素。",
+    "explanation": "F、Cl、Br、I など。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "周期表",
+    "question": "希ガスとは何か。",
+    "answer": "18族元素。",
+    "explanation": "He、Ne、Ar など。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学結合",
+    "question": "イオン結合とは何か。",
+    "answer": "陽イオンと陰イオンの静電気的な引力による結合。",
+    "explanation": "NaCl など。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学結合",
+    "question": "共有結合とは何か。",
+    "answer": "原子どうしが電子対を共有してできる結合。",
+    "explanation": "H2O、CO2 など。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学結合",
+    "question": "金属結合とは何か。",
+    "answer": "金属陽イオンと自由電子による結合。",
+    "explanation": "金属の電気伝導性に関係する。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学結合",
+    "question": "自由電子とは何か。",
+    "answer": "金属中を比較的自由に動ける電子。",
+    "explanation": "金属の電気伝導性を説明する。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学結合",
+    "question": "共有電子対とは何か。",
+    "answer": "共有結合で2原子に共有される電子対。",
+    "explanation": "結合に使われる電子対。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学結合",
+    "question": "非共有電子対とは何か。",
+    "answer": "共有結合に使われていない電子対。",
+    "explanation": "分子の形や性質に関係する。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "物質量",
+    "question": "物質量とは何か。",
+    "answer": "粒子の数を mol 単位で表した量。",
+    "explanation": "1 mol は約 6.0×10^23 個。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "物質量",
+    "question": "アボガドロ定数とは何か。",
+    "answer": "1 mol に含まれる粒子の数。",
+    "explanation": "約 6.0×10^23 /mol。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "物質量",
+    "question": "モル質量とは何か。",
+    "answer": "物質 1 mol あたりの質量。",
+    "explanation": "単位は g/mol。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "濃度",
+    "question": "モル濃度とは何か。",
+    "answer": "溶液 1 L 中に含まれる溶質の物質量。",
+    "explanation": "単位は mol/L。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "濃度",
+    "question": "質量パーセント濃度とは何か。",
+    "answer": "溶液全体の質量に対する溶質の質量の割合。",
+    "explanation": "百分率で表す。"
+  },
+  {
+    "mode": "definition",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "酸とは何か。",
+    "answer": "水溶液中で H+ を生じる物質。",
+    "explanation": "アレニウスの定義。"
+  },
+  {
+    "mode": "definition",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "塩基とは何か。",
+    "answer": "水溶液中で OH- を生じる物質。",
+    "explanation": "アレニウスの定義。"
+  },
+  {
+    "mode": "definition",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "中和とは何か。",
+    "answer": "酸の H+ と塩基の OH- が反応して水を生じる反応。",
+    "explanation": "塩も生じる。"
+  },
+  {
+    "mode": "definition",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "塩とは何か。",
+    "answer": "酸の陰イオンと塩基の陽イオンからできる物質。",
+    "explanation": "中和で水とともに生じる。"
+  },
+  {
+    "mode": "definition",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "強酸とは何か。",
+    "answer": "水中でほぼ完全に電離する酸。",
+    "explanation": "HCl、HNO3、H2SO4 など。"
+  },
+  {
+    "mode": "definition",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "弱酸とは何か。",
+    "answer": "水中で一部だけ電離する酸。",
+    "explanation": "CH3COOH など。"
+  },
+  {
+    "mode": "definition",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "強塩基とは何か。",
+    "answer": "水中でほぼ完全に電離する塩基。",
+    "explanation": "NaOH、KOH など。"
+  },
+  {
+    "mode": "definition",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "弱塩基とは何か。",
+    "answer": "水中で一部だけ電離する塩基。",
+    "explanation": "NH3 など。"
+  },
+  {
+    "mode": "definition",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "酸化とは何か。",
+    "answer": "電子を失うこと、または酸化数が増加すること。",
+    "explanation": "酸素と結合することも酸化。"
+  },
+  {
+    "mode": "definition",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "還元とは何か。",
+    "answer": "電子を受け取ること、または酸化数が減少すること。",
+    "explanation": "酸素を失うことも還元。"
+  },
+  {
+    "mode": "definition",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "酸化剤とは何か。",
+    "answer": "相手を酸化し、自身は還元される物質。",
+    "explanation": "電子を受け取る。"
+  },
+  {
+    "mode": "definition",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "還元剤とは何か。",
+    "answer": "相手を還元し、自身は酸化される物質。",
+    "explanation": "電子を失う。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "中和反応",
+    "question": "塩酸と水酸化ナトリウムの中和反応式を書け。",
+    "answer": "HCl + NaOH → NaCl + H2O",
+    "explanation": "塩と水が生じる。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "中和反応",
+    "question": "硫酸と水酸化ナトリウムの中和反応式を書け。",
+    "answer": "H2SO4 + 2NaOH → Na2SO4 + 2H2O",
+    "explanation": "硫酸は2価の酸。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "中和反応",
+    "question": "硝酸と水酸化カリウムの中和反応式を書け。",
+    "answer": "HNO3 + KOH → KNO3 + H2O",
+    "explanation": "硝酸カリウムと水が生じる。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "中和反応",
+    "question": "酢酸と水酸化ナトリウムの中和反応式を書け。",
+    "answer": "CH3COOH + NaOH → CH3COONa + H2O",
+    "explanation": "酢酸ナトリウムが生じる。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "中和反応",
+    "question": "塩酸とアンモニアの反応式を書け。",
+    "answer": "HCl + NH3 → NH4Cl",
+    "explanation": "塩化アンモニウムが生じる。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "気体発生",
+    "question": "亜鉛と塩酸の反応式を書け。",
+    "answer": "Zn + 2HCl → ZnCl2 + H2",
+    "explanation": "水素が発生する。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "気体発生",
+    "question": "マグネシウムと塩酸の反応式を書け。",
+    "answer": "Mg + 2HCl → MgCl2 + H2",
+    "explanation": "水素が発生する。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "気体発生",
+    "question": "炭酸カルシウムと塩酸の反応式を書け。",
+    "answer": "CaCO3 + 2HCl → CaCl2 + H2O + CO2",
+    "explanation": "二酸化炭素が発生する。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "気体発生",
+    "question": "炭酸ナトリウムと塩酸の反応式を書け。",
+    "answer": "Na2CO3 + 2HCl → 2NaCl + H2O + CO2",
+    "explanation": "二酸化炭素が発生する。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "燃焼",
+    "question": "メタンの完全燃焼の反応式を書け。",
+    "answer": "CH4 + 2O2 → CO2 + 2H2O",
+    "explanation": "完全燃焼では二酸化炭素と水が生じる。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "燃焼",
+    "question": "エタンの完全燃焼の反応式を書け。",
+    "answer": "2C2H6 + 7O2 → 4CO2 + 6H2O",
+    "explanation": "係数合わせに注意。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "燃焼",
+    "question": "プロパンの完全燃焼の反応式を書け。",
+    "answer": "C3H8 + 5O2 → 3CO2 + 4H2O",
+    "explanation": "係数合わせが重要。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "銅の酸化反応式を書け。",
+    "answer": "2Cu + O2 → 2CuO",
+    "explanation": "酸化銅(Ⅱ)ができる。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "マグネシウムの燃焼反応式を書け。",
+    "answer": "2Mg + O2 → 2MgO",
+    "explanation": "酸化マグネシウムができる。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "鉄と硫黄の反応式を書け。",
+    "answer": "Fe + S → FeS",
+    "explanation": "硫化鉄ができる。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "酸化銅(Ⅱ)を水素で還元する反応式を書け。",
+    "answer": "CuO + H2 → Cu + H2O",
+    "explanation": "水素が還元剤として働く。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "酸化銅(Ⅱ)を炭素で還元する反応式を書け。",
+    "answer": "2CuO + C → 2Cu + CO2",
+    "explanation": "炭素が還元剤として働く。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "沈殿",
+    "question": "硝酸銀水溶液と塩化ナトリウム水溶液の反応式を書け。",
+    "answer": "AgNO3 + NaCl → AgCl + NaNO3",
+    "explanation": "白色沈殿 AgCl が生じる。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "沈殿",
+    "question": "塩化バリウム水溶液と硫酸ナトリウム水溶液の反応式を書け。",
+    "answer": "BaCl2 + Na2SO4 → BaSO4 + 2NaCl",
+    "explanation": "白色沈殿 BaSO4 が生じる。"
+  },
+  {
+    "mode": "reaction",
+    "field": "change",
+    "category": "沈殿",
+    "question": "塩化カルシウム水溶液と炭酸ナトリウム水溶液の反応式を書け。",
+    "answer": "CaCl2 + Na2CO3 → CaCO3 + 2NaCl",
+    "explanation": "白色沈殿 CaCO3 が生じる。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "分類",
+    "question": "酸素 O2 は単体か化合物か。",
+    "answer": "単体",
+    "explanation": "1種類の元素 O だけからできている。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "分類",
+    "question": "オゾン O3 は単体か化合物か。",
+    "answer": "単体",
+    "explanation": "1種類の元素 O だけからできている。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "分類",
+    "question": "水 H2O は単体か化合物か。",
+    "answer": "化合物",
+    "explanation": "H と O の2種類の元素からできている。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "分類",
+    "question": "二酸化炭素 CO2 は単体か化合物か。",
+    "answer": "化合物",
+    "explanation": "C と O からできている。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "分類",
+    "question": "空気は純物質か混合物か。",
+    "answer": "混合物",
+    "explanation": "複数の気体が混ざっている。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "分類",
+    "question": "食塩水は純物質か混合物か。",
+    "answer": "混合物",
+    "explanation": "水と塩化ナトリウムが混ざっている。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "分類",
+    "question": "蒸留水は純物質か混合物か。",
+    "answer": "純物質",
+    "explanation": "基本的に H2O のみからなる。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "結合",
+    "question": "NaCl の結合は何結合か。",
+    "answer": "イオン結合",
+    "explanation": "Na+ と Cl- の結合。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "結合",
+    "question": "MgO の結合は何結合か。",
+    "answer": "イオン結合",
+    "explanation": "金属元素と非金属元素からなる。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "結合",
+    "question": "H2O の O-H 結合は何結合か。",
+    "answer": "共有結合",
+    "explanation": "非金属元素どうしの結合。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "結合",
+    "question": "CO2 の C=O 結合は何結合か。",
+    "answer": "共有結合",
+    "explanation": "非金属元素どうしの結合。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "結合",
+    "question": "Fe の結合は何結合か。",
+    "answer": "金属結合",
+    "explanation": "金属元素の結合。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "HCl は酸か塩基か。",
+    "answer": "酸",
+    "explanation": "水中で H+ を生じる。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "HNO3 は酸か塩基か。",
+    "answer": "酸",
+    "explanation": "水中で H+ を生じる。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "NaOH は酸か塩基か。",
+    "answer": "塩基",
+    "explanation": "水中で OH- を生じる。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "KOH は酸か塩基か。",
+    "answer": "塩基",
+    "explanation": "水中で OH- を生じる。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "NH3 は酸か塩基か。",
+    "answer": "塩基",
+    "explanation": "H+ を受け取る。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "pH=2 の水溶液は酸性・中性・塩基性のどれか。",
+    "answer": "酸性",
+    "explanation": "pH < 7 は酸性。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "pH=7 の水溶液は酸性・中性・塩基性のどれか。",
+    "answer": "中性",
+    "explanation": "25℃では pH=7 が中性。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "酸塩基",
+    "question": "pH=12 の水溶液は酸性・中性・塩基性のどれか。",
+    "answer": "塩基性",
+    "explanation": "pH > 7 は塩基性。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "酸化数が増加した物質は酸化されたか、還元されたか。",
+    "answer": "酸化された",
+    "explanation": "酸化数の増加は酸化。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "酸化還元",
+    "question": "酸化数が減少した物質は酸化されたか、還元されたか。",
+    "answer": "還元された",
+    "explanation": "酸化数の減少は還元。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "沈殿",
+    "question": "Ag+ と Cl- が出会うとできる沈殿は何か。",
+    "answer": "AgCl",
+    "explanation": "塩化銀の白色沈殿。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "沈殿",
+    "question": "Ba2+ と SO4^2- が出会うとできる沈殿は何か。",
+    "answer": "BaSO4",
+    "explanation": "硫酸バリウムの白色沈殿。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "気体",
+    "question": "炭酸塩に酸を加えると発生しやすい気体は何か。",
+    "answer": "CO2",
+    "explanation": "石灰水を白くにごらせる。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "気体",
+    "question": "金属に酸を加えると発生しやすい気体は何か。",
+    "answer": "H2",
+    "explanation": "亜鉛やマグネシウムなどで発生しやすい。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "水素の元素記号を書け。",
+    "answer": "H",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 H の元素名を答えよ。",
+    "answer": "水素",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "ヘリウムの元素記号を書け。",
+    "answer": "He",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 He の元素名を答えよ。",
+    "answer": "ヘリウム",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "リチウムの元素記号を書け。",
+    "answer": "Li",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Li の元素名を答えよ。",
+    "answer": "リチウム",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "ベリリウムの元素記号を書け。",
+    "answer": "Be",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Be の元素名を答えよ。",
+    "answer": "ベリリウム",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "ホウ素の元素記号を書け。",
+    "answer": "B",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 B の元素名を答えよ。",
+    "answer": "ホウ素",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "炭素の元素記号を書け。",
+    "answer": "C",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 C の元素名を答えよ。",
+    "answer": "炭素",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "窒素の元素記号を書け。",
+    "answer": "N",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 N の元素名を答えよ。",
+    "answer": "窒素",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "酸素の元素記号を書け。",
+    "answer": "O",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 O の元素名を答えよ。",
+    "answer": "酸素",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "フッ素の元素記号を書け。",
+    "answer": "F",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 F の元素名を答えよ。",
+    "answer": "フッ素",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "ネオンの元素記号を書け。",
+    "answer": "Ne",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Ne の元素名を答えよ。",
+    "answer": "ネオン",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "ナトリウムの元素記号を書け。",
+    "answer": "Na",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Na の元素名を答えよ。",
+    "answer": "ナトリウム",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "マグネシウムの元素記号を書け。",
+    "answer": "Mg",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Mg の元素名を答えよ。",
+    "answer": "マグネシウム",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "アルミニウムの元素記号を書け。",
+    "answer": "Al",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Al の元素名を答えよ。",
+    "answer": "アルミニウム",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "ケイ素の元素記号を書け。",
+    "answer": "Si",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Si の元素名を答えよ。",
+    "answer": "ケイ素",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "リンの元素記号を書け。",
+    "answer": "P",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 P の元素名を答えよ。",
+    "answer": "リン",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "硫黄の元素記号を書け。",
+    "answer": "S",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 S の元素名を答えよ。",
+    "answer": "硫黄",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "塩素の元素記号を書け。",
+    "answer": "Cl",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Cl の元素名を答えよ。",
+    "answer": "塩素",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "アルゴンの元素記号を書け。",
+    "answer": "Ar",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Ar の元素名を答えよ。",
+    "answer": "アルゴン",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "カリウムの元素記号を書け。",
+    "answer": "K",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 K の元素名を答えよ。",
+    "answer": "カリウム",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "カルシウムの元素記号を書け。",
+    "answer": "Ca",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Ca の元素名を答えよ。",
+    "answer": "カルシウム",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "スカンジウムの元素記号を書け。",
+    "answer": "Sc",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Sc の元素名を答えよ。",
+    "answer": "スカンジウム",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "チタンの元素記号を書け。",
+    "answer": "Ti",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Ti の元素名を答えよ。",
+    "answer": "チタン",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "バナジウムの元素記号を書け。",
+    "answer": "V",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 V の元素名を答えよ。",
+    "answer": "バナジウム",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "クロムの元素記号を書け。",
+    "answer": "Cr",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Cr の元素名を答えよ。",
+    "answer": "クロム",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "マンガンの元素記号を書け。",
+    "answer": "Mn",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Mn の元素名を答えよ。",
+    "answer": "マンガン",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "鉄の元素記号を書け。",
+    "answer": "Fe",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Fe の元素名を答えよ。",
+    "answer": "鉄",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "コバルトの元素記号を書け。",
+    "answer": "Co",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Co の元素名を答えよ。",
+    "answer": "コバルト",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "ニッケルの元素記号を書け。",
+    "answer": "Ni",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Ni の元素名を答えよ。",
+    "answer": "ニッケル",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "銅の元素記号を書け。",
+    "answer": "Cu",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Cu の元素名を答えよ。",
+    "answer": "銅",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "亜鉛の元素記号を書け。",
+    "answer": "Zn",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Zn の元素名を答えよ。",
+    "answer": "亜鉛",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "臭素の元素記号を書け。",
+    "answer": "Br",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Br の元素名を答えよ。",
+    "answer": "臭素",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "銀の元素記号を書け。",
+    "answer": "Ag",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Ag の元素名を答えよ。",
+    "answer": "銀",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "ヨウ素の元素記号を書け。",
+    "answer": "I",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 I の元素名を答えよ。",
+    "answer": "ヨウ素",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "バリウムの元素記号を書け。",
+    "answer": "Ba",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Ba の元素名を答えよ。",
+    "answer": "バリウム",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "白金の元素記号を書け。",
+    "answer": "Pt",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Pt の元素名を答えよ。",
+    "answer": "白金",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "金の元素記号を書け。",
+    "answer": "Au",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Au の元素名を答えよ。",
+    "answer": "金",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "水銀の元素記号を書け。",
+    "answer": "Hg",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Hg の元素名を答えよ。",
+    "answer": "水銀",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "鉛の元素記号を書け。",
+    "answer": "Pb",
+    "explanation": "大文字・小文字を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・元素記号",
+    "question": "元素記号 Pb の元素名を答えよ。",
+    "answer": "鉛",
+    "explanation": "周期表の基本確認。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "水素イオンのイオン式を書け。",
+    "answer": "H+",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 H+ の名称を答えよ。",
+    "answer": "水素イオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "ナトリウムイオンのイオン式を書け。",
+    "answer": "Na+",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 Na+ の名称を答えよ。",
+    "answer": "ナトリウムイオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "カリウムイオンのイオン式を書け。",
+    "answer": "K+",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 K+ の名称を答えよ。",
+    "answer": "カリウムイオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "マグネシウムイオンのイオン式を書け。",
+    "answer": "Mg2+",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 Mg2+ の名称を答えよ。",
+    "answer": "マグネシウムイオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "カルシウムイオンのイオン式を書け。",
+    "answer": "Ca2+",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 Ca2+ の名称を答えよ。",
+    "answer": "カルシウムイオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "バリウムイオンのイオン式を書け。",
+    "answer": "Ba2+",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 Ba2+ の名称を答えよ。",
+    "answer": "バリウムイオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "アルミニウムイオンのイオン式を書け。",
+    "answer": "Al3+",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 Al3+ の名称を答えよ。",
+    "answer": "アルミニウムイオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "銀イオンのイオン式を書け。",
+    "answer": "Ag+",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 Ag+ の名称を答えよ。",
+    "answer": "銀イオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "亜鉛イオンのイオン式を書け。",
+    "answer": "Zn2+",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 Zn2+ の名称を答えよ。",
+    "answer": "亜鉛イオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "銅(Ⅱ)イオンのイオン式を書け。",
+    "answer": "Cu2+",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 Cu2+ の名称を答えよ。",
+    "answer": "銅(Ⅱ)イオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "鉄(Ⅱ)イオンのイオン式を書け。",
+    "answer": "Fe2+",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 Fe2+ の名称を答えよ。",
+    "answer": "鉄(Ⅱ)イオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "鉄(Ⅲ)イオンのイオン式を書け。",
+    "answer": "Fe3+",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 Fe3+ の名称を答えよ。",
+    "answer": "鉄(Ⅲ)イオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "塩化物イオンのイオン式を書け。",
+    "answer": "Cl-",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 Cl- の名称を答えよ。",
+    "answer": "塩化物イオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "臭化物イオンのイオン式を書け。",
+    "answer": "Br-",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 Br- の名称を答えよ。",
+    "answer": "臭化物イオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "ヨウ化物イオンのイオン式を書け。",
+    "answer": "I-",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 I- の名称を答えよ。",
+    "answer": "ヨウ化物イオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "水酸化物イオンのイオン式を書け。",
+    "answer": "OH-",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 OH- の名称を答えよ。",
+    "answer": "水酸化物イオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "硝酸イオンのイオン式を書け。",
+    "answer": "NO3-",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 NO3- の名称を答えよ。",
+    "answer": "硝酸イオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "硫酸イオンのイオン式を書け。",
+    "answer": "SO4^2-",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 SO4^2- の名称を答えよ。",
+    "answer": "硫酸イオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "炭酸イオンのイオン式を書け。",
+    "answer": "CO3^2-",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 CO3^2- の名称を答えよ。",
+    "answer": "炭酸イオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "アンモニウムイオンのイオン式を書け。",
+    "answer": "NH4+",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 NH4+ の名称を答えよ。",
+    "answer": "アンモニウムイオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "酢酸イオンのイオン式を書け。",
+    "answer": "CH3COO-",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 CH3COO- の名称を答えよ。",
+    "answer": "酢酸イオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "definition",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "リン酸イオンのイオン式を書け。",
+    "answer": "PO4^3-",
+    "explanation": "電荷の符号と数を正確に書く。"
+  },
+  {
+    "mode": "judgment",
+    "field": "structure",
+    "category": "化学基礎・イオン式",
+    "question": "イオン式 PO4^3- の名称を答えよ。",
+    "answer": "リン酸イオン",
+    "explanation": "多原子イオンは特に暗記が必要。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "H2 における H の酸化数を答えよ。",
+    "answer": "0",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "O2 における O の酸化数を答えよ。",
+    "answer": "0",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "NaCl における Na の酸化数を答えよ。",
+    "answer": "+1",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "NaCl における Cl の酸化数を答えよ。",
+    "answer": "-1",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "H2O における H の酸化数を答えよ。",
+    "answer": "+1",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "H2O における O の酸化数を答えよ。",
+    "answer": "-2",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "CO2 における C の酸化数を答えよ。",
+    "answer": "+4",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "CO2 における O の酸化数を答えよ。",
+    "answer": "-2",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "NH3 における N の酸化数を答えよ。",
+    "answer": "-3",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "NH3 における H の酸化数を答えよ。",
+    "answer": "+1",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "HCl における H の酸化数を答えよ。",
+    "answer": "+1",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "HCl における Cl の酸化数を答えよ。",
+    "answer": "-1",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "H2SO4 における S の酸化数を答えよ。",
+    "answer": "+6",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "HNO3 における N の酸化数を答えよ。",
+    "answer": "+5",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "KMnO4 における Mn の酸化数を答えよ。",
+    "answer": "+7",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "H2O2 における O の酸化数を答えよ。",
+    "answer": "-1",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "Fe2O3 における Fe の酸化数を答えよ。",
+    "answer": "+3",
+    "explanation": "酸化数の規則を使って求める。"
+  },
+  {
+    "mode": "judgment",
+    "field": "change",
+    "category": "化学基礎・酸化数",
+    "question": "CuO における Cu の酸化数を答えよ。",
+    "answer": "+2",
+    "explanation": "酸化数の規則を使って求める。"
+  }
+];
+
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let currentMode = "formula";
+
+    function shuffle(array) {
+      const copied = [...array];
+      for (let i = copied.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copied[i], copied[j]] = [copied[j], copied[i]];
+      }
+      return copied;
+    }
+
+    function getFilteredQuestions() {
+      const mode = document.getElementById("modeSelect").value;
+      const field = document.getElementById("fieldSelect").value;
+      return questions.filter(q => {
+        const modeOK = q.mode === mode;
+        const fieldOK = field === "all" || q.field === field;
+        return modeOK && fieldOK;
+      });
+    }
+
+    function updateAvailableCount() {
+      const filtered = getFilteredQuestions();
+      const modeText = document.getElementById("modeSelect").selectedOptions[0].textContent;
+      const fieldText = document.getElementById("fieldSelect").selectedOptions[0].textContent;
+      document.getElementById("availableCount").textContent =
+        "現在の条件：" + modeText + "／" + fieldText + "　該当問題数：" + filtered.length + "問";
+    }
+
+    function makeTest() {
+      currentMode = document.getElementById("modeSelect").value;
+      const countValue = document.getElementById("countSelect").value;
+      const baseQuestions = getFilteredQuestions();
+
+      if (baseQuestions.length === 0) {
+        alert("この条件に合う問題がありません。モード・分野を変更してください。");
+        return;
+      }
+
+      const shuffled = shuffle(baseQuestions);
+      currentQuestions = countValue === "all" ? shuffled : shuffled.slice(0, Number(countValue));
+      currentIndex = 0;
+
+      document.getElementById("settingBox").classList.add("hidden");
+      document.getElementById("testArea").classList.remove("hidden");
+      document.getElementById("answerBox").classList.add("hidden");
+      document.getElementById("allAnswerBox").classList.add("hidden");
+
+      updateHeader();
+      showQuestion();
+      showAllAnswers();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateHeader() {
+      const modeBadge = document.getElementById("modeBadge");
+      const instructionText = document.getElementById("instructionText");
+      const modeNames = {
+        formula: "公式",
+        definition: "定義",
+        reaction: "反応式",
+        judgment: "判定"
+      };
+      modeBadge.textContent = modeNames[currentMode];
+
+      if (currentMode === "formula") {
+        instructionText.textContent = "問題を見て、必要な公式・計算式を紙に書きなさい。";
+      } else if (currentMode === "definition") {
+        instructionText.textContent = "問題を見て、用語の意味を紙に説明しなさい。";
+      } else if (currentMode === "reaction") {
+        instructionText.textContent = "問題を見て、化学反応式やイオン反応式を紙に書きなさい。";
+      } else {
+        instructionText.textContent = "問題を見て、分類・性質・反応の起こり方を判断し、紙に答えなさい。";
+      }
+    }
+
+    function showQuestion() {
+      const q = currentQuestions[currentIndex];
+      document.getElementById("progressText").textContent =
+        "進行状況：" + (currentIndex + 1) + " / " + currentQuestions.length;
+      document.getElementById("questionNumber").textContent = "問" + (currentIndex + 1);
+      document.getElementById("categoryText").textContent = q.category;
+      document.getElementById("questionText").textContent = q.question;
+      document.getElementById("answerMain").textContent = q.answer;
+      document.getElementById("answerExplain").textContent = q.explanation;
+      document.getElementById("answerBox").classList.add("hidden");
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        showQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        alert("最後の問題です。");
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        showQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        alert("最初の問題です。");
+      }
+    }
+
+    function toggleCurrentAnswer() {
+      document.getElementById("answerBox").classList.toggle("hidden");
+    }
+
+    function showAllAnswers() {
+      const answerList = document.getElementById("answerList");
+      answerList.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const item = document.createElement("div");
+        item.className = "answer-item";
+        item.innerHTML =
+          "<strong>問" + (index + 1) + "：</strong>" + escapeHtml(q.question) +
+          "<br><strong>答え：</strong><span class='chem'>" + escapeHtml(q.answer) + "</span>" +
+          "<br><span>" + escapeHtml(q.explanation) + "</span>";
+        answerList.appendChild(item);
+      });
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function toggleAllAnswers() {
+      document.getElementById("allAnswerBox").classList.toggle("hidden");
+    }
+
+    function backToSetting() {
+      document.getElementById("settingBox").classList.remove("hidden");
+      document.getElementById("testArea").classList.add("hidden");
+      updateAvailableCount();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("keydown", function(event) {
+      if (document.getElementById("testArea").classList.contains("hidden")) return;
+      if (event.key === "ArrowRight" || event.key === "Enter") nextQuestion();
+      if (event.key === "ArrowLeft") prevQuestion();
+      if (event.key === " ") {
+        event.preventDefault();
+        toggleCurrentAnswer();
+      }
+    });
+
+    updateAvailableCount();
+  </script>
+</body>
+</html>
